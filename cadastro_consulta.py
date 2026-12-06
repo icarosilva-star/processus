@@ -1,3 +1,5 @@
+from armazenamento import carregar_processos, salvar_processos
+from listagem import visualizar_detalhes
 def cadastrar_processo():
     processos = carregar_processos()
 
@@ -17,4 +19,11 @@ def cadastrar_processo():
         print("É obrigátorio colocar advogado, cliente e situação.")
         return
     
+    processos.append([numero, cliente, advogado, situacao,""])
+    salvar_processos(processos)
+    print("Processo cadastrado.")
+
+def consultar_processos():
+    numero = input("Informe o número do processo: ").strip()
+    visualizar_detalhes(numero)
 
