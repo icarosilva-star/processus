@@ -15,6 +15,8 @@ def listar_processos():
             print("Cliente:", processo[1])
             print("Advogado:", processo[2])
             print("Status:", processo[3])
+            if len(processo) > 4:
+                print("Andamento:", processo[4])
 
 def visualizar_detalhes(numero):
 
@@ -55,4 +57,6 @@ def filtrar_processos(status):
             print("Cliente:", processo[1])
             print("Advogado:", processo[2])
             print("Status:", processo[3])
+            if len(processo) > 4:
+                print("Andamento:", processo[4])
     return encontrados

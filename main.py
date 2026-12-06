@@ -39,7 +39,8 @@ def menu_principal():
             listar_processos()
 
         elif opcao == "4":
-            visualizar_detalhes()
+            numero = input("Informe o número do processo: ").strip()
+            visualizar_detalhes(numero)
 
         elif opcao == "5":
             editar_processo()
@@ -54,7 +55,8 @@ def menu_principal():
             excluir_processo()
 
         elif opcao == "9":
-            filtrar_processos()
+            status = input("Informe o status para filtrar: ").strip()
+            filtrar_processos(status)
 
         elif opcao == "0":
             print("Encerrando o Processus...")
@@ -64,4 +66,5 @@ def menu_principal():
             print("Opção inválida! Tente novamente.")
 
 
-menu_principal()
+if __name__ == "__main__":
+    menu_principal()
