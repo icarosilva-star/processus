@@ -27,4 +27,9 @@ def editar_processo():
 def atualizar_andamento():
     processos = carregar_processos()
 
-    
+    numero = input("Informe o número do processo: ").strip()
+    encontrado = False
+    for processo in processos:
+        if processo[0] == numero:
+            print("\n======= ATUALIZAÇÃO DO ANDAMENTO DO PROCESSO ========")
+            andamento = input("Novo andamento: ").strip()
