@@ -33,3 +33,29 @@ def alterar_status():
 
     if encontrado == False:
         print("Processo não encontrado.")   
+
+
+def excluir_processo():
+    processos = carregar_processos()
+
+    numero = input("Informe o número do processo que será excluído: ").strip()
+    encontrado = False
+
+    for processo in processos:
+        if processo[0] == numero:
+            confirmacao = input("Tem certeza que deseja excluir o processo? (s/n): ").strip().lower()
+
+            if confirmacao.lower() == 's':
+                processos.remove(processo)
+                salvar_processos(processos)
+                print("Processo excluído com sucesso.")
+            else:
+                print("Exclusão do processo cancelada.")
+
+            encontrado = True
+            break
+
+    if encontrado == False:
+        print("Processo não encontrado.")    
+
+    
