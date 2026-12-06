@@ -33,3 +33,14 @@ def atualizar_andamento():
         if processo[0] == numero:
             print("\n======= ATUALIZAÇÃO DO ANDAMENTO DO PROCESSO ========")
             andamento = input("Novo andamento: ").strip()
+            
+            if andamento != "":
+                processo[3] = andamento
+                salvar_processos(processos)
+                print("Andamento atualizado com sucesso.")
+            else:
+                print("Nenhum andamento informado. Nenhuma alteração feita.")
+            encontrado = True
+            break
+    if encontrado == False:
+        print("Processo não encontrado.")
