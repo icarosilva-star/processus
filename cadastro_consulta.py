@@ -1,30 +1,27 @@
 from armazenamento import carregar_processos, salvar_processos
 from listagem import visualizar_detalhes
-def cadastrar_processo():
+def cadastrar_processo(numero, cliente, advogado, situacao, cliente_adicional="", advogado_adicional=""):
     processos = carregar_processos()
 
-    print("\n--- CADASTRO DE PROCESSO ---")
-    numero = input("Informe número do processo: ").strip()
+    numero = numero.strip()
     if numero == "":
-        print("É obrigatório o número do processo.")
-        return
+        raise ValueError("É obrigatório o número do processo.")     
     for processo in processos:
         if processo[0] == numero:
-            print("Já existe um processo com este número.")
-            return
-
-    advogado = input("Informe o nome do advogado: ").strip()
-    cliente = input("Informe o nome do cliente: ").strip()
-    situacao = input("Informe a situação do processo: ").strip()
+            raise ValueError("Já existe um processo com este número.")
+        
+    advogado = advogado.strip()
+    cliente = cliente.strip()
+    situacao = situacao.strip()
     if situacao == "" or cliente == "" or advogado == "":
-        print("É obrigatório informar advogado, cliente e situação.")
-        return
-    
-    processos.append([numero, cliente, advogado, situacao,""])
+        raise ValueError("É obrigatório informar advogado, cliente e situação.")        
+    cliente_adicional = cliente_adicional.strip
+    advogado_adicional = advogado_adicional.strip
+    processos.append([numero, cliente, advogado, situacao, "", cliente_adicional, advogado_adicional])
     salvar_processos(processos)
-    print("Processo cadastrado.")
+    return "Processo cadastrado."
 
-def consultar_processo():
-    numero = input("Informe o número do processo: ").strip()
-    visualizar_detalhes(numero)
+def consultar_processo(numero):
+    numero = numero.strip()
+    return visualizar_detalhes(numero)
 
