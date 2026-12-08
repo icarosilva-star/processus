@@ -7,20 +7,20 @@ def editar_processo(numero, cliente, advogado, cliente_adicional, advogado_adici
 
     for processo in processos:
         if processo[0] == numero:
-         cliente = cliente.strip()
-         advogado = advogado.strip()
+            cliente = cliente.strip()
+            advogado = advogado.strip()
     
-        if cliente != "":
-            processo[1] = cliente
-        if advogado != "":
-            processo[2] = advogado
-        while len(processo) < 7:
-            processo.append("")
-        processo[5] = cliente_adicional.strip()
-        processo[6] = advogado_adicional.strip()
-        salvar_processos(processos)
-        encontrado = True
-        break
+            if cliente != "":
+                processo[1] = cliente
+            if advogado != "":
+                processo[2] = advogado
+            while len(processo) < 7:
+                processo.append("")
+            processo[5] = cliente_adicional.strip()
+            processo[6] = advogado_adicional.strip()
+            salvar_processos(processos)
+            encontrado = True
+            break
 
     if encontrado == False:
         raise ValueError("Processo não encontrado.")
@@ -44,8 +44,9 @@ def atualizar_andamento(numero, andamento):
                 mensagem = "Nenhum andamento informado. Nenhuma alteração feita."
             encontrado = True
             break
-        if encontrado == False:
-            raise ValueError("Processo não encontrado.")
-        return mensagem 
+
+    if encontrado == False:
+        raise ValueError("Processo não encontrado.")
+    return mensagem
     
            
