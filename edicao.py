@@ -1,49 +1,51 @@
 from armazenamento import carregar_processos, salvar_processos
 
-def editar_processo():
+def editar_processo(numero, cliente, advogado, cliente_adicional, advogado_adicional):
     processos = carregar_processos()
-
-    numero = input("Informe o número do processo: ").strip()
+    numero = numero.strip()
     encontrado = False
+
     for processo in processos:
         if processo[0] == numero:
-            print("\n======= EDIÇÃO DO PROCESSO ========")
-            print("Pressione Enter para manter o valor atual.")
-            cliente = input("Cliente (" + processo[1] + "): ").strip()
-            advogado = input("Advogado (" + processo[2] + "): ").strip()
+         cliente = cliente.strip()
+         advogado = advogado.strip()
+    
+        if cliente != "":
+            processo[1] = cliente
+        if advogado != "":
+            processo[2] = advogado
+        while len(processo) < 7:
+            processo.append("")
+        processo[5] = cliente_adicional.strip()
+        processo[6] = advogado_adicional.strip()
+        salvar_processos(processos)
+        encontrado = True
+        break
 
-            if cliente != "":
-                processo[1] = cliente
-            if advogado != "":
-                processo[2] = advogado
-            salvar_processos(processos)
-            print("Processo editado com sucesso.")
-            encontrado = True
-            break
-        
     if encontrado == False:
-        print("Processo não encontrado.")
-
-def atualizar_andamento():
+        raise ValueError("Processo não encontrado.")
+    return "processo editado com sucesso."
+    
+def atualizar_andamento(numero, andamento):
     processos = carregar_processos()
 
-    numero = input("Informe o número do processo: ").strip()
+    numero = numero.strip()
     encontrado = False
     for processo in processos:
         if processo[0] == numero:
-            print("\n======= ATUALIZAÇÃO DO ANDAMENTO DO PROCESSO ========")
-            andamento = input("Novo andamento: ").strip()
-            
+            andamento = andamento.strip()
             if andamento != "":
                 while len(processo) < 5:
                     processo.append("")
                 processo[4] = andamento
                 salvar_processos(processos)
-                print("Andamento atualizado com sucesso.")
-                print("Andamento salvo:", processo[4])
+                mensagem = "Andamento atualizado com sucesso."
             else:
-                print("Nenhum andamento informado. Nenhuma alteração feita.")
+                mensagem = "Nenhum andamento informado. Nenhuma alteração feita."
             encontrado = True
             break
-    if encontrado == False:
-        print("Processo não encontrado.")
+        if encontrado == False:
+            raise ValueError("Processo não encontrado.")
+        return mensagem 
+    
+           
