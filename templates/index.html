@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Processus — Gestão de processos</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+
+    <body>
+
+        <header class="topo">
+            <div class="marca">
+                PROCESSUS
+            </div>
+            <span class="subtitulo">Gestão de processos</span>
+        </header>
+
+        <main>
+
+            <div class="abertura">
+                <div>
+                    <p class="etiqueta">Início</p>
+                    <h1>Seus processos mais organizados para você!</h1>
+                    <p class="descricao">Cadastre, consulte e acompanhe cada processo em um só lugar.</p>
+                </div>
+            </div>
+
+            {% for mensagem in get_flashed_messages(category_filter=["erro"]) %}
+                <div class="aviso erro" role="alert">{{ mensagem }}</div>
+            {% endfor %}
+
+            <section class="resumo" aria-label="Resumo dos processos">
+                <div class="cartao">
+                    <span>Processos Cadastrados</span>
+                    <strong>{{ total }}</strong>
+                </div>
+                <div class="cartao">
+                    <span>
+                        <i class="ponto azul"></i>
+                        Em andamento
+                    </span>
+                    <strong>{{ em_andamento }}</strong>
+                </div>
+                <div class="cartao">
+                    <span>
+                        <i class="ponto verde"></i>
+                        Concluídos
+                    </span>
+                    <strong>{{ concluidos }}</strong>
+                </div>
+                <div class="cartao">
+                    <span>
+                        <i class="ponto cinza"></i>
+                        Arquivados
+                    </span>
+                    <strong>{{ arquivados }}</strong>
+                </div>
+            </section>
+
+            <div class="conteudo">
+                <section class="painel listagem" aria-labelledby="titulo-lista">
+                    <div class="titulo-painel">
+                        <h2 id="titulo-lista">Lista de processos</h2>
+                        <span>{{ processos|length }} resultado(s)</span>
+                    </div>
+
+                    <form method="get" class="filtros">
+                        <div class="campo-busca">
+                            <label for="busca">Buscar processo</label>
+                            <input
+                                id="busca"
+                                name="busca"
+                                value="{{ busca }}"
+                                placeholder="Número, cliente ou advogado"
+                            >
+                        </div>
+                        <div>
+                            <label for="filtro-status">Situação</label>
+                            <select id="filtro-status" name="status">
+                                <option value="">Todas as situações</option>
+                                {% for status in opcoes_status %}
+                                    <option {% if filtro_status == status %}selected{% endif %}>{{ status }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="botao">Filtrar</button>
+                        {% if busca or filtro_status %}
+                            <a class="link" href="{{ url_for('index') }}">Limpar</a>
+                        {% endif %}
+                    </form>
+
+                    <div class="tabela-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Processo / Clientes</th>
+                                    <th>Advogados</th>
+                                    <th>Situação</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for processo in processos %}
+
+                                    {% set numero = processo[0] %}
+                                    {% set cliente = processo[1] %}
+                                    {% set advogado = processo[2] %}
+                                    {% set situacao = processo[3] %}
+                                    {% set andamento = processo[4]|default('', true) %}
+                                    {% set segundo_cliente = processo[5]|default('', true) %}
+                                    {% set segundo_advogado = processo[6]|default('', true) %}
+
+                                    {% if situacao == 'Concluído' %}
+                                        {% set cor_status = 'concluido' %}
+                                    {% elif situacao == 'Em andamento' %}
+                                        {% set cor_status = 'andamento' %}
+                                    {% else %}
+                                        {% set cor_status = 'neutro' %}
+                                    {% endif %}
+
+                                    <tr>
+                                        <td>
+                                            <strong class="numero">{{ numero }}</strong>
+                                            <span class="cliente">
+                                                <strong>Cliente:</strong> {{ cliente }}
+                                            </span>
+                                            <span class="cliente">
+                                                <strong>Segundo cliente:</strong>
+                                                {{ segundo_cliente or 'Não informado' }}
+                                            </span>
+                                            <p class="texto-andamento">{{ andamento or 'Nenhum andamento registrado.' }}</p>
+                                        </td>
+                                        <td>
+                                            <span class="nome-advogado">
+                                                <strong>Advogado:</strong> {{ advogado }}
+                                            </span>
+                                            <span class="nome-advogado">
+                                                <strong>Segundo advogado:</strong>
+                                                {{ segundo_advogado or 'Não informado' }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="status {{ cor_status }}"
+                                            >{{ situacao }}</span>
+                                        </td>
+                                        <td>
+                                            <div class="acoes">
+                                                <a
+                                                    class="link"
+                                                    href="{{ url_for('index', editar=numero) }}#formulario"
+                                                    aria-label="Editar processo {{ numero }}"
+                                                >Editar</a>
+                                                <form
+                                                    method="post"
+                                                    action="{{ url_for('excluir') }}"
+                                                    onsubmit="return confirm('Excluir este processo? Essa ação não pode ser desfeita.');"
+                                                >
+                                                    <input
+                                                        type="hidden"
+                                                        name="numero"
+                                                        value="{{ numero }}"
+                                                    >
+                                                    <button
+                                                        class="link perigo"
+                                                        type="submit"
+                                                        aria-label="Excluir processo {{ numero }}"
+                                                    >Excluir</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="4" class="vazio">
+                                            {% if total %}
+                                                Nenhum processo encontrado. Tente outra busca.
+                                            {% else %}
+                                                Nenhum processo cadastrado. Use o formulário para começar.
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="formulario" class="painel cadastro" aria-labelledby="titulo-formulario">
+
+                    {% set valores = formulario if formulario is defined else edicao %}
+                    <h2 id="titulo-formulario">{{ 'Editar processo' if edicao else 'Novo processo' }}</h2>
+                    <p class="ajuda">{{ 'Atualize os dados e o andamento abaixo.' if edicao else 'Preencha os dados para cadastrar.' }} Campos com * são obrigatórios.</p>
+
+                    <form method="post" action="{{ url_for('salvar') }}">
+                        <input
+                            type="hidden"
+                            name="original"
+                            value="{{ original if original is defined else (edicao[0] if edicao else '') }}"
+                        >
+                        <label for="numero">Número do processo *</label>
+                        <input
+                            id="numero"
+                            name="numero"
+                            required
+                            value="{{ valores[0] if valores else '' }}"
+                            {% if edicao %}readonly{% endif %}
+                            placeholder="Ex.: 2026-001"
+                        >
+                        <label for="cliente">Cliente *</label>
+                        <input
+                            id="cliente"
+                            name="cliente"
+                            required
+                            value="{{ valores[1] if valores else '' }}"
+                            placeholder="Nome do cliente"
+                        >
+                        <label for="cliente-adicional">Segundo cliente (opcional)</label>
+                        <input
+                            id="cliente-adicional"
+                            name="cliente_adicional"
+                            value="{{ valores[5] if valores and valores|length > 5 else '' }}"
+                            placeholder="Nome do segundo cliente"
+                        >
+                        <label for="advogado">Advogado *</label>
+                        <input
+                            id="advogado"
+                            name="advogado"
+                            required
+                            value="{{ valores[2] if valores else '' }}"
+                            placeholder="Nome do advogado"
+                        >
+                        <label for="advogado-adicional">Segundo advogado (opcional)</label>
+                        <input
+                            id="advogado-adicional"
+                            name="advogado_adicional"
+                            value="{{ valores[6] if valores and valores|length > 6 else '' }}"
+                            placeholder="Nome do segundo advogado"
+                        >
+                        <label for="situacao">Situação *</label>
+                        <select id="situacao" name="status" required>
+                            {% if valores and valores[3] not in opcoes_status %}
+                                <option selected>{{ valores[3] }}</option>
+                            {% endif %}
+                            {% for status in opcoes_status %}
+                                <option {% if valores and valores[3] == status %}selected{% endif %}>{{ status }}</option>
+                            {% endfor %}
+                        </select>
+                        <label for="andamento">Último andamento</label>
+                        {% if edicao %}
+                            <p class="ajuda">Deixe o andamento em branco para manter o registro atual.</p>
+                        {% endif %}
+                        <textarea id="andamento" name="andamento" rows="4" placeholder="Descreva a atualização mais recente…">{{ valores[4] if valores and valores|length > 4 else '' }}</textarea>
+                        <button
+                            class="botao salvar"
+                            type="submit"
+                        >{{ 'Salvar alterações' if edicao else 'Cadastrar processo' }}</button>
+                        {% if edicao %}
+                            <a class="cancelar link" href="{{ url_for('index') }}">Cancelar edição</a>
+                        {% endif %}
+                    </form>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>
