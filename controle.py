@@ -1,41 +1,37 @@
 from armazenamento import carregar_processos, salvar_processos
 
-def alterar_status():
+def editar_processo(numero, cliente, advogado, cliente_adicional="", advogado_adicional=""):
     processos = carregar_processos()
-    numero=input("Digite o ID do processo: ").strip()
+    numero=numero.strip()
     encontrado = False
 
     for processo in processos:
         if processo [0]== numero:
-            print("1. Em andamento")
-            print("2. Concluído")
-            print("3. Processo cancelado")  
-            print("4. Arquivado")
-
-            status = input("Digite o novo status do processo: ").strip()
-            opcoes = {
-                "1": "Em andamento",
-                "2": "Concluído",
-                "3": "Processo cancelado",
-                "4": "Arquivado"
-            }
-
-            status = opcoes.get(status, status)
-            for situacao in opcoes.values():
-                if status.lower() == situacao.lower():
-                    processo[3] = situacao
-                    salvar_processos(processos)
-                    print("status do processo alterado para" + situacao)
-                    return
-            print("status invalido")
+            cliente = cliente.strip()
+            advogado = advogado.strip()
+            if cliente != "":
+                processo[1] = cliente
+            if advogado != "":
+                processo[2] = advogado
+            while len(processo) < 7:
+                processo.append("")
+            processo[5] = cliente_adicional.strip()
+            processo[6] = advogado_adicional.strip()
+            salvar_processos(processos)
             encontrado = True
-            break
 
     if encontrado == False:
-        print("Processo não encontrado.")   
+        raise ValueError("Processo não encontrado.")
+    return "Processo editado com sucesso."
+
+def atualizar_andamento(numero, andamento):
+    processos = carregar_processos()
+    numero = numero.strip()
+    encontrado = False
 
 
-def excluir_processo():
+
+def excluir_processo(numero, andamento):
     processos = carregar_processos()
 
     numero = input("Informe o número do processo que será excluído: ").strip()
@@ -43,7 +39,7 @@ def excluir_processo():
 
     for processo in processos:
         if processo[0] == numero:
-            confirmacao = input("Tem certeza que deseja excluir o processo? (s/n): ").strip().lower()
+            andadamento= andamento.strip()
 
             if confirmacao.lower() == 's':
                 processos.remove(processo)
