@@ -15,8 +15,8 @@ def cadastrar_processo(numero, cliente, advogado, situacao, cliente_adicional=""
     situacao = situacao.strip()
     if situacao == "" or cliente == "" or advogado == "":
         raise ValueError("É obrigatório informar advogado, cliente e situação.")        
-    cliente_adicional = cliente_adicional.strip
-    advogado_adicional = advogado_adicional.strip
+    cliente_adicional = cliente_adicional.strip()
+    advogado_adicional = advogado_adicional.strip()
     processos.append([numero, cliente, advogado, situacao, "", cliente_adicional, advogado_adicional])
     salvar_processos(processos)
     return "Processo cadastrado."
