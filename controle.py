@@ -1,50 +1,47 @@
 from armazenamento import carregar_processos, salvar_processos
+STATUS = ["Em Andamento", "Concluído", "Pendente"]
 
-def editar_processo(numero, cliente, advogado, cliente_adicional="", advogado_adicional=""):
+def alterar_status(numero, status):
     processos = carregar_processos()
-    numero=numero.strip()
-    encontrado = False
-
-    for processo in processos:
-        if processo [0]== numero:
-            cliente = cliente.strip()
-            advogado = advogado.strip()
-            if cliente != "":
-                processo[1] = cliente
-            if advogado != "":
-                processo[2] = advogado
-            while len(processo) < 7:
-                processo.append("")
-            processo[5] = cliente_adicional.strip()
-            processo[6] = advogado_adicional.strip()
-            salvar_processos(processos)
-            encontrado = True
-
-    if encontrado == False:
-        raise ValueError("Processo não encontrado.")
-    return "Processo editado com sucesso."
-
-def atualizar_andamento(numero, andamento):
-    processos = carregar_processos()
-
     numero = numero.strip()
     encontrado = False
-    
+
     for processo in processos:
+
         if processo[0] == numero:
-            andadamento= andamento.strip()
-            if andamento != "":
-                while len(processo) < 5:
-                    processo.append("")
-                processo[4] = andamento
-                salvar_processos(processos)
-                mensagem = "Andamento atualizado com sucesso."
-            else:
-                mensagem = "Nenhum andamento informado. Nenhuma alteração feita."
-            encontrado = True
-            break
+            status = status.strip()
+            opcoes = { 
+                "1": "Em Andamento",
+                "2": "Concluído", 
+                "3": "Cancelado",
+                "4": "arquivado"
+            }
+            
+            status = opcoes.get(status, status)
+            for situacao in opcoes.values():
+                if status.lower() == situacao.lower():
+                    processo[3] = situacao
+                    salvar_processos(processos)
+                    return "status alterado para: " + situacao
+                encontrado = True
 
-    if encontrado == False:
-        mensagem = "Processo não encontrado."
+                if encontrado == False:
+                    raise ValueError("Processo não encontrado.")
+                raise ValueError("Status inválido. Nenhuma alteração feita.")
 
-    return mensagem
+        def excluir_processo(numero):
+            processos = carregar_processos()
+            numero = numero.strip()
+            encontrado = False
+            for processo in processos:
+                if processo[0] == numero:
+                    processos.remove(processo)
+                    salvar_processos(processos)
+                    encontrado = True
+                    break
+
+                if encontrado == False:
+                    raise ValueError("processo não encontrado")
+                return "processo exluído com sucesso"
+                
+            
