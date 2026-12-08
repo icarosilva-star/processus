@@ -26,32 +26,25 @@ def editar_processo(numero, cliente, advogado, cliente_adicional="", advogado_ad
 
 def atualizar_andamento(numero, andamento):
     processos = carregar_processos()
+
     numero = numero.strip()
     encontrado = False
-
-
-
-def excluir_processo(numero, andamento):
-    processos = carregar_processos()
-
-    numero = input("Informe o número do processo que será excluído: ").strip()
-    encontrado = False
-
+    
     for processo in processos:
         if processo[0] == numero:
             andadamento= andamento.strip()
-
-            if confirmacao.lower() == 's':
-                processos.remove(processo)
+            if andamento != "":
+                while len(processo) < 5:
+                    processo.append("")
+                processo[4] = andamento
                 salvar_processos(processos)
-                print("Processo excluído com sucesso.")
+                mensagem = "Andamento atualizado com sucesso."
             else:
-                print("Exclusão do processo cancelada.")
-
+                mensagem = "Nenhum andamento informado. Nenhuma alteração feita."
             encontrado = True
             break
 
     if encontrado == False:
-        print("Processo não encontrado.")    
+        mensagem = "Processo não encontrado."
 
-    
+    return mensagem
