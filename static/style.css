@@ -114,3 +114,73 @@ h1 {
     font-size: 30px;
     font-weight: 600;
 }
+
+.ponto {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.azul {
+    background: #5588c2;
+}
+
+.verde {
+    background: #34806d;
+}
+
+.cinza {
+    background: #79758a;
+}
+
+.conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    align-items: start;
+    gap: 22px;
+}
+
+.listagem {
+    overflow: hidden;
+}
+
+.titulo-painel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 22px 0;
+    gap: 12px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.titulo-painel > span {
+    color: #6c7b85;
+    font-size: 12px;
+}
+
+.filtros {
+    display: flex;
+    gap: 10px;
+    padding: 22px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.campo-busca {
+    flex: 1;
+    min-width: 160px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
