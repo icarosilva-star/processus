@@ -299,3 +299,129 @@ tr:last-child td {
     background: #efedf3;
 }
 
+.acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+}
+
+.link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: #236357;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.perigo {
+    color: #a34646;
+}
+
+.texto-andamento {
+    margin-top: 12px;
+    font-size: 12px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+.vazio {
+    text-align: center;
+    color: #697782;
+    padding: 45px 20px;
+}
+
+.cadastro {
+    padding: 24px;
+    scroll-margin-top: 20px;
+}
+
+.ajuda {
+    margin: 9px 0 23px;
+    font-size: 12px;
+}
+
+.cadastro input,
+.cadastro select,
+.cadastro textarea {
+    margin-bottom: 18px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.salvar {
+    width: 100%;
+}
+
+.cancelar {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.aviso {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border-radius: 7px;
+    line-height: 1.5;
+}
+
+.erro {
+    color: #8b3434;
+    background: #fbecec;
+    border: 1px solid #edc7c7;
+}
+
+@media (max-width: 1050px) {
+    .conteudo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 24px 16px;
+    }
+
+    .topo {
+        padding: 18px 16px;
+    }
+
+    .subtitulo {
+        display: none;
+    }
+
+    .resumo {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .cartao {
+        padding: 16px 11px;
+    }
+
+    .cartao span {
+        font-size: 11px;
+    }
+
+    .cartao strong {
+        font-size: 25px;
+    }
+
+    .filtros {
+        padding: 16px;
+    }
+
+    .titulo-painel {
+        padding: 20px 16px 0;
+    }
+}
