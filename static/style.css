@@ -184,3 +184,118 @@ label {
     font-weight: 600;
     margin-bottom: 7px;
 }
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #5a5a5a;
+    border-radius: 6px;
+    background: white;
+    padding: 11px 10px;
+    font: inherit;
+    color: #233342;
+}
+
+select {
+    appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23233342' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 8px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #84919a;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2e335c;
+    box-shadow: inset 0 0 0 1px #2e335c;
+}
+
+input[readonly] {
+    background: #f2f5f7;
+}
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+th {
+    padding: 13px 18px;
+    color: #64727c;
+    background: #f8fafb;
+    font-size: 11px;
+    font-weight: 600;
+    border-top: 1px solid #e5ebef;
+    border-bottom: 1px solid #e5ebef;
+    white-space: nowrap;
+}
+
+td {
+    padding: 19px 18px;
+    border-bottom: 1px solid #edf0f2;
+    font-size: 13px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.numero {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.cliente {
+    display: block;
+    color: #697782;
+}
+
+.nome-advogado {
+    display: block;
+}
+
+.cliente + .cliente,
+.nome-advogado + .nome-advogado {
+    margin-top: 5px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.andamento {
+    color: #315f9a;
+    background: #eaf1fb;
+}
+
+.concluido {
+    color: #234963;
+    background: #e7f4ed;
+}
+
+.neutro {
+    color: #676575;
+    background: #efedf3;
+}
+
