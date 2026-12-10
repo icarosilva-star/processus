@@ -1,5 +1,6 @@
 from armazenamento import carregar_processos, salvar_processos
 from listagem import visualizar_detalhes
+
 def cadastrar_processo(numero, cliente, advogado, situacao, cliente_adicional="", advogado_adicional=""):
     processos = carregar_processos()
 
