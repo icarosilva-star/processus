@@ -1,0 +1,14 @@
+Pergunta: Estou acostumada a fazer código no terminal com input e print, como adapto isso para o Flask?
+Aprendi: Que no Flask os dados chegam do formulário em vez de usar input e em vez de depender de print para mostrar avisos ou erros, a função pode usar raise ValueError para sinalizar problemas e deixar a interface lidar com a resposta na tela
+
+Pergunta: Como faço para puxar e reutilizar funções de outros arquivos do projeto em vez de reescrever tudo?
+Aprendi: Que posso importar apenas as funções específicas com from arquivo import funcao, deixando cada arquivo responsável por uma tarefa e chamando essas funções onde eu precisar
+
+Pergunta: To criando a parte de cadastro de processos em Python, quais validações eu preciso pensar para evitar dados inválidos ou duplicados?
+Aprendi: Que faz sentido exigir os campos obrigatórios e checar antes de salvar se já existe um processo com aquele mesmo número
+
+Pergunta: Quero deixar um espaço livre na estrutura do processo para anotações, como posso fazer isso na hora de montar os dados?
+Aprendi: Que dá para deixar um espaço vazio (como "") logo na criação do processo. Assim o lugar já fica guardado e eu consigo preencher essa informação depois sem precisar mexer na ordem do resto da lista.
+
+Pergunta: Como faço para impedir que dois processos sejam cadastrados com o mesmo número?
+Aprendi: Que posso carregar a lista de processos com a funçao carregar_processos(), percorrer cada item verificando processo e lançar um ValueError caso o número já exista
