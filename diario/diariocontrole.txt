@@ -1,0 +1,28 @@
+Pergunta para a IA : error: Pulling is not possible because you have unmerged files. hint: Fix them up in the work tree, and then use 'git add/rm ‹file›' hint: as appropriate to mark resolution and make a commit. fatal: Exiting because of an unresolved conflict. o que foi esse erro ao tentar dar git pull ?
+ resposta : Esse erro significa que o Git encontrou um conflito entre as alterações que estão no seu computador e as alterações que estão no GitHub. Quando você tenta executar o git pull, ele percebe que existem arquivos com conflitos que ainda não foram resolvidos. Por isso, impede que você continue a atualização.
+
+ o que aprendi: entendi que tinha um conflito entre as relações, usei git status para ver os 
+arquivos e depois utilizei "cd processus" para a pasta poder abrir e eu consegur dar git pull
+ 
+ pergunta de IA: qual a difereça entre return e print 
+
+ resposta : A principal diferença é que o print serve para mostrar uma informação na tela, enquanto o return serve para devolver um resultado de uma função.
+O print é utilizado quando queremos que o usuário visualize alguma informação. Por exemplo, podemos usar print("Processo cadastrado com sucesso!") para exibir uma mensagem.
+Já o return devolve o resultado da função para quem a chamou, permitindo que esse resultado seja armazenado em uma variável ou utilizado em outra parte do código.
+
+aprendi: decidi usar o return ja que em  minhas funções ele so sera chamdo caso a condição seja atendida.
+
+Pergunta: Qual a diferença entre usar raise e return quando um processo for encontrado?
+resposta: A principal diferença é que o return devolve um resultado e encerra a função, enquanto o raise gera uma exceção, indicando que aconteceu algum problema durante a execução do código.
+O return é utilizado quando queremos que uma função entregue uma informação para outra parte do programa. Por exemplo, uma função que procura um processo pode utilizar return None quando não encontra nenhum resultado.
+Já o raise é utilizado quando queremos sinalizar que algo não aconteceu como deveria. Por exemplo:
+
+Aprendi: Que o return encerra a função e devolve um resultado, enquanto o raise é utilizado para gerar uma exceção, quando quero indicar que ocorreu um problema, como tentar alterar um processo inexistente, posso utilizar raise ValueError()
+
+
+pergunta: Pergunta: Como posso impedir que o programa ele tente alterar ou excluir um processo que não existe?
+resposta:Você pode utilizar uma variável de controle, como encontrado, para verificar se o processo existe. Inicialmente, ela recebe False e, quando o processo é localizado durante a busca, passa a receber True. Ao final da busca, se continuar como False, você pode utilizar raise ValueError() para indicar que o processo não foi encontrado. Assim, o programa evita realizar uma alteração ou exclusão em um processo inexistente
+
+aprendi: eu usei o encontrado == true e o encontrado == false para que o programa verifique se encontra ou nao o processo
+
+
