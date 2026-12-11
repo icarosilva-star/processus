@@ -1,0 +1,39 @@
+Pergunta: Estou desenvolvendo um projeto em Python com outras pessoas, onde cada uma vai ficar responsável por umas funções. Como posso organizar os arquivos e fazer com que todas essas funções funcionem juntas?
+Aprendi: Que é melhor dividir o código em vários arquivos, cada um responsável por uma funcionalidade do sistema. Assim fica mais fácil de organizar o projeto, corrigir erros e trabalhar em equipe.
+
+Pergunta: Como posso usar uma função que foi criada em outro arquivo sem precisar copiar e cola no meu arquivo?
+Aprendi: Que posso usar o from para indicar de qual arquivo quero importar e o import para indicar qual função quero utilizar.
+
+Pergunta: tentei rodar o código e apareceu ModuleNotFoundError, oq é esse erro?
+Aprendi: Que esse erro aparece quando o Python não encontra o módulo que estou tentando importar. Pode ser algum nome escrito errado, um problema na localização do arquivo ou uma biblioteca que não está instalada.
+
+Pergunta: Na função de busca dos processos, como posso fazer para que o usuário consiga encontrar um processo pelo nome do cliente, independentemente de utilizar letras maiúsculas ou minúsculas?
+Aprendi: Que posso utilizar o lower() tanto no texto digitado pelo usuário quanto nas informações cadastradas. Dessa forma, consigo fazer a comparação sem me preocupar com letras maiúsculas ou minúsculas.
+
+Pergunta: tentei rodar o código e apareceu KeyError no terminal, oq é isso?
+Aprendi: Que esse erro acontece quando tento acessar uma chave que não existe em um dicionário. Preciso conferir se estou utilizando o nome correto da chave e se ela realmente existe.
+
+Pergunta: estou fazendo um projeto em Python e quero criar uma interface utilizando HTML e CSS. Entre Flask e FastAPI, qual seria a opção mais simples e fácil para usar?
+Aprendi: Que para o nosso projeto o Flask seria uma opção mais simples, pois podemos aproveitar as funções Python que já criamos e trabalhar com HTML e CSS. O FastAPI é mais voltado para a criação de APIs.
+
+Pergunta: Como organizar as pastas do Flask? coloquei nomes normais nos arquivos e nas pastas e não está rodando, vi em um vídeo q o programa procura nomes específicos de pasta, é obrigatório?
+Aprendi: Que o Flask já procura os arquivos em pastas com nomes específicos. O HTML fica na pasta templates e o CSS, as imagens e o JavaScript ficam na pasta static. Se eu quiser utilizar outros nomes, preciso configurar isso.
+
+Pergunta: Quando tentei rodar o código com Flask apareceu TemplateNotFound no terminal. Oq é isso?
+Aprendi: Que o Flask não está encontrando o HTML que estou tentando abrir. Preciso conferir se o nome informado no código está correto e se o arquivo está na pasta templates.
+
+Pergunta: Estava assistindo a um vídeo sobre Flask vi algumas tags diferentes no meio do código do HTML. O que são essas tags e para que servem?
+Aprendi: Que essas tags fazem parte do Jinja2. Algumas servem para mostrar informações do Python no HTML e outras permitem utilizar comandos como if e for dentro da página.
+
+Pergunta: O que é Jinja2 e qual é a relação dele com o Flask? É necessário utilizar ele em todos os projetos Flask?
+Aprendi: Que o Jinja2 facilita o uso de informações do Python dentro do HTML. Não é obrigatório utilizar, mas no nosso projeto ajuda bastante, principalmente para mostrar os processos cadastrados na tela.
+
+Pergunta: posso fazer o projeto utilizando apenas Python, Flask, HTML e CSS, sem o Jinja2?
+Aprendi: Que é possível fazer sem o Jinja2, mas seria necessário encontrar outra forma de enviar e exibir as informações, como utilizar JavaScript com uma API. Isso acabaria deixando nosso projeto mais complicado do que precisa ser.
+
+Pergunta: Como ainda não muito sobre Flask, faça um resumo sobre, fale como ele funciona entre o front e o back, tags principais e códigos necessários.
+Aprendi: Entendi melhor como o Flask faz a ligação entre o HTML e o Python. As rotas definem o que acontece quando acessamos uma página, o render_template() mostra o HTML, o request recebe as informações do usuário e o redirect() redireciona para outra página. Também entendi que podemos continuar utilizando as funções Python que já desenvolvemos e chamar elas através do Flask.
+
+Pergunta: Na função de busca, como faço para que a busca funcione mesmo que o usuário digite espaço antes e depois?
+Aprendi: Que posso utilizar o strip() para retirar os espaços do início e do final do texto. Isso evita que um simples espaço digitado sem querer atrapalhe a busca por um processo.
+
