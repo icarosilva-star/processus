@@ -1,0 +1,22 @@
+06/12/2026 — Desenvolvimento do arquivo edicao.py
+1. Como faço para encontrar um processo pelo número e editar somente ele?
+A IA me ajudou a organizar a busca utilizando o for e a comparação dos números, para que o sistema identificasse o processo correto antes de realizar qualquer alteração.
+
+2. No meu código, o cliente está na posição 1 e o advogado na posição 2. Como faço para atualizar esses dados sem alterar os outros?
+Foi explicada a substituição dos valores nas posições específicas da lista, preservando as demais informações cadastradas.
+
+3. Se eu não preencher uma informação adicional, o sistema pode apagar o dado que já estava salvo?
+Conversei sobre como utilizar uma condição para que a alteração aconteça somente quando um novo valor for informado.
+
+4. Depois de editar o processo, como faço para garantir que a mudança fique salva?
+A IA explicou a necessidade de chamar a função salvar_processos depois das alterações, para atualizar os dados armazenados.
+
+08/12/2026
+1. Quando eu coloco uma lista dentro de outra lista, como faço para acessar os valores de cada linha e coluna?
+A IA explicou como funcionam as matrizes em Python e como utilizar dois índices para acessar um elemento específico.
+
+2. Como faço para atualizar o andamento de um processo sem modificar as informações do cliente e do advogado?
+Foi analisada a organização da função atualizar_andamento(), que localiza o processo pelo número e modifica somente o campo destinado ao andamento.
+
+3. Por que preciso utilizar o break depois que encontro o processo?
+A IA explicou que ele encerra a busca assim que o registro desejado é localizado, evitando que o laço continue percorrendo a lista sem necessidade.
